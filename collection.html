@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Collection - KickVault</title>
+  <link rel="stylesheet" href="shared.css">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Body text: #444444 (different from landing's #333333) */
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #444444;
+      background: #F0F0F0;
+    }
+
+    /* Navigation — different implementation from index.html */
+    header.site-header {
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .header-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .site-logo {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111;
+      letter-spacing: 0.5px;
+    }
+
+    /* Nav links: active state uses background highlight (different from landing's border-bottom) */
+    nav.site-nav a {
+      display: inline-block;
+      font-size: 14px;
+      color: #555;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    nav.site-nav a:hover {
+      color: #3B82F6;
+      background: #f0f4ff;
+    }
+
+    nav.site-nav a.active {
+      background: #e8f0fe;
+      color: #2563EB;
+      font-weight: 600;
+    }
+
+    /* Page layout */
+    .page-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .page-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 35px 0 20px;
+    }
+
+    .page-title-row h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #333;
+    }
+
+    /* Add shoe button — .btn class approach (different from landing's .card-btn) */
+    .btn {
+      display: inline-block;
+      background: #2980B9;
+      color: #fff;
+      padding: 9px 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Open Sans', sans-serif;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #226a9e;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid #ccc;
+      color: #555;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Open Sans', sans-serif;
+      cursor: pointer;
+    }
+
+    /* Filter bar — no label on search input */
+    .filter-bar {
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid #ddd;
+    }
+
+    /* Search input: no label, no aria-label */
+    .filter-bar input[type="search"] {
+      flex: 1;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: 'Open Sans', sans-serif;
+      color: #444;
+    }
+
+    .filter-bar select {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-family: 'Open Sans', sans-serif;
+      color: #555;
+      background: #fff;
+    }
+
+    /* Collection grid — gap: 22px (different from landing's 15px) */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      padding-bottom: 50px;
+    }
+
+    /* Collection card — different HTML structure and class names from landing cards */
+    .collection-item {
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+      overflow: hidden;
+    }
+
+    .item-thumbnail {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: #e4e4e4;
+      display: block;
+    }
+
+    .item-info {
+      padding: 20px;
+    }
+
+    .item-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* Condition dot — color only, no text label (accessibility issue) */
+    .condition-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .condition-dot.mint   { background: #22C55E; }
+    .condition-dot.good   { background: #EAB308; }
+    .condition-dot.worn   { background: #F97316; }
+    .condition-dot.beat   { background: #EF4444; }
+
+    .item-brand {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+
+    /* Last worn date: #AAAAAA on #ffffff — fails WCAG AA (contrast ~2.32:1) */
+    .item-meta {
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 16px;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .view-btn {
+      background: #2980B9;
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    .view-btn:hover {
+      background: #226a9e;
+    }
+
+    /* Icon buttons — smaller than 44x44px, no aria-label */
+    .icon-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      /* No aria-label on these buttons */
+    }
+
+    .icon-btn:hover {
+      background: #f0f0f0;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 0;
+      color: #999;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation: different structure from index.html -->
+  <header class="site-header">
+    <div class="header-wrap">
+      <a href="index.html" class="site-logo">KickVault</a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="collection.html" class="active">My Collection</a>
+        <a href="add.html">+ Add Shoe</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-content">
+
+    <div class="page-title-row">
+      <h1>My Collection <span style="font-weight: 400; color: #999; font-size: 18px;">(6 pairs)</span></h1>
+      <a href="add.html" class="btn">+ Add Shoe</a>
+    </div>
+
+    <!-- Filter bar — search has no label or aria-label -->
+    <div class="filter-bar">
+      <input type="search" placeholder="Search your collection...">
+      <select>
+        <option>All Brands</option>
+        <option>Nike</option>
+        <option>Air Jordan</option>
+        <option>Adidas</option>
+        <option>New Balance</option>
+        <option>Converse</option>
+        <option>Vans</option>
+      </select>
+      <select>
+        <option>All Conditions</option>
+        <option>Mint</option>
+        <option>Good</option>
+        <option>Worn</option>
+        <option>Beat</option>
+      </select>
+      <select>
+        <option>Sort: Recent</option>
+        <option>Sort: Name A–Z</option>
+        <option>Sort: Brand</option>
+        <option>Sort: Last Worn</option>
+      </select>
+      <button class="btn-secondary">Reset</button>
+    </div>
+
+    <div class="collection-grid">
+
+      <!-- Card 1 -->
+      <div class="collection-item">
+        <img src="https://placehold.co/400x180/dce8ff/3B82F6?text=Air+Max+90" class="item-thumbnail">
+        <div class="item-info">
+          <div class="item-header">
+            <div class="item-title">Air Max 90</div>
+            <!-- Condition dot: color only, no accessible text -->
+            <div class="condition-dot mint"></div>
+          </div>
+          <div class="item-brand">Nike &middot; White/Black</div>
+          <!-- #AAAAAA on white fails WCAG AA -->
+          <div class="item-meta">Last worn: Jan 12, 2024</div>
+          <div class="item-actions">
+            <a href="detail.html" class="view-btn">View</a>
+            <div class="icon-actions">
+              <!-- Icon-only buttons with no aria-label -->
+              <button class="icon-btn">✏️</button>
+              <button class="icon-btn">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="collection-item">
+        <img src="https://placehold.co/400x180/ffe0dc/E53E3E?text=Jordan+1+Bred" class="item-thumbnail">
+        <div class="item-info">
+          <div class="item-header">
+            <div class="item-title">Jordan 1 Retro High OG</div>
+            <div class="condition-dot good"></div>
+          </div>
+          <div class="item-brand">Air Jordan &middot; Bred</div>
+          <div class="item-meta">Last worn: Feb 3, 2024</div>
+          <div class="item-actions">
+            <a href="detail.html" class="view-btn">View</a>
+            <div class="icon-actions">
+              <button class="icon-btn">✏️</button>
+              <button class="icon-btn">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="collection-item">
+        <img src="https://placehold.co/400x180/dcf5e8/2D9E5F?text=Ultraboost+21" class="item-thumbnail">
+        <div class="item-info">
+          <div class="item-header">
+            <div class="item-title">Ultraboost 21</div>
+            <div class="condition-dot good"></div>
+          </div>
+          <div class="item-brand">Adidas &middot; Grey/White</div>
+          <div class="item-meta">Last worn: Jan 28, 2024</div>
+          <div class="item-actions">
+            <a href="detail.html" class="view-btn">View</a>
+            <div class="icon-actions">
+              <button class="icon-btn">✏️</button>
+              <button class="icon-btn">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="collection-item">
+        <img src="https://placehold.co/400x180/dde4f0/3B4A8E?text=New+Balance+990v5" class="item-thumbnail">
+        <div class="item-info">
+          <div class="item-header">
+            <div class="item-title">990v5</div>
+            <div class="condition-dot worn"></div>
+          </div>
+          <div class="item-brand">New Balance &middot; Navy</div>
+          <div class="item-meta">Last worn: Nov 15, 2023</div>
+          <div class="item-actions">
+            <a href="detail.html" class="view-btn">View</a>
+            <div class="icon-actions">
+              <button class="icon-btn">✏️</button>
+              <button class="icon-btn">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 — inline style mixed in (intentional) -->
+      <div class="collection-item" style="border: 1px solid #e0e0e0; box-shadow: none;">
+        <img src="https://placehold.co/400x180/e8e8e8/444?text=Chuck+Taylor+All+Star" class="item-thumbnail">
+        <div class="item-info">
+          <div class="item-header">
+            <div class="item-title">Chuck Taylor All Star</div>
+            <!-- Inline style for condition dot (inconsistency) -->
+            <div class="condition-dot" style="background: #EF4444; width: 10px; height: 10px; border-radius: 50%;"></div>
+          </div>
+          <div class="item-brand">Converse &middot; Black</div>
+          <div class="item-meta">Last worn: Oct 2, 2023</div>
+          <div class="item-actions">
+            <a href="detail.html" class="view-btn">View</a>
+            <div class="icon-actions">
+              <button class="icon-btn">✏️</button>
+              <button class="icon-btn">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="collection-item">
+        <img src="https://placehold.co/400x180/f0eeff/7C3AED?text=Vans+Old+Skool" class="item-thumbnail">
+        <div class="item-info">
+          <div class="item-header">
+            <div class="item-title">Old Skool</div>
+            <div class="condition-dot mint"></div>
+          </div>
+          <div class="item-brand">Vans &middot; Black/White</div>
+          <div class="item-meta">Last worn: Feb 14, 2024</div>
+          <div class="item-actions">
+            <a href="detail.html" class="view-btn">View</a>
+            <div class="icon-actions">
+              <button class="icon-btn">✏️</button>
+              <button class="icon-btn">🗑️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

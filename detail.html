@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Max 90 - KickVault</title>
+  <link rel="stylesheet" href="shared.css">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Body text: #4A4A4A (different from landing #333333 and collection #444444) */
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #4A4A4A;
+      background: #FAFAFA;
+    }
+
+    /* Navigation — third different implementation: div.navbar */
+    div.navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e8e8e8;
+      padding: 13px 24px;
+    }
+
+    .navbar-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    /* Active state: no border, no background — just bold color (different from other pages) */
+    .navbar-links a {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .navbar-links a:hover {
+      color: #3B82F6;
+    }
+
+    .navbar-links a.current {
+      color: #111;
+      font-weight: bold;
+    }
+
+    /* Page layout */
+    .detail-page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .breadcrumb {
+      padding: 24px 0 20px;
+      font-size: 13px;
+      color: #999;
+    }
+
+    .breadcrumb a {
+      color: #3B82F6;
+    }
+
+    /* Back button — icon only, no aria-label */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    .back-btn:hover {
+      color: #333;
+    }
+
+    /* Detail layout: two-column */
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    /* Main image */
+    .shoe-image-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e8e8e8;
+      /* No box-shadow — uses border instead for similar visual effect */
+      border: 1px solid #e0e0e0;
+    }
+
+    .shoe-image-wrap img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      /* no alt attribute at all */
+    }
+
+    /* Info panel */
+    .shoe-info-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .shoe-brand-label {
+      font-size: 13px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .shoe-name {
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .shoe-colorway {
+      font-size: 15px;
+      color: #777;
+      margin-bottom: 28px;
+    }
+
+    /* Condition — dot + no readable text label (same accessibility issue as collection) */
+    .condition-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #f0f8f0;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .condition-indicator {
+      width: 12px;
+      height: 12px;
+      background: #22C55E;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .condition-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* Stats grid */
+    .shoe-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-box {
+      /* padding: 14px — different from landing's 16px and collection's 20px */
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid #e4e4e4;
+      border-radius: 8px;
+      /* shadow: 0 4px 16px rgba(0,0,0,0.08) — different from other pages */
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .stat-box .stat-name {
+      font-size: 11px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .stat-box .stat-val {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* Action buttons — using inline styles (third approach to button styling) */
+    .action-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    /* Care tips section — section spacing: 60px (different from landing's 50px and collection's 35px) */
+    .care-section {
+      margin-top: 60px;
+      padding-bottom: 60px;
+    }
+
+    .care-section h2 {
+      /* Section heading: 24px (different across pages) */
+      font-size: 24px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .care-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .care-tip-card {
+      background: #ffffff;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+
+    .care-tip-card .tip-icon {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .care-tip-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .care-tip-card p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* Wear history */
+    .history-section {
+      margin-top: 40px;
+      padding-bottom: 60px;
+    }
+
+    .history-section h2 {
+      /* Section heading: 26px (yet another size) */
+      font-size: 26px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 18px;
+    }
+
+    .history-list {
+      background: #ffffff;
+      border: 1px solid #e4e4e4;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+    }
+
+    .history-row:last-child {
+      border-bottom: none;
+    }
+
+    .history-date {
+      color: #555;
+    }
+
+    .history-note {
+      color: #999;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation: third different implementation -->
+  <div class="navbar">
+    <div class="navbar-content">
+      <a href="index.html" class="brand-name">KickVault</a>
+      <div class="navbar-links">
+        <a href="index.html">Home</a>
+        <a href="collection.html">My Collection</a>
+        <!-- 'current' class instead of 'active' — inconsistency -->
+        <a href="add.html" class="current">+ Add Shoe</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-page">
+
+    <div class="breadcrumb">
+      <a href="collection.html">My Collection</a> &rsaquo; Air Max 90
+    </div>
+
+    <!-- Back button: icon only, no aria-label -->
+    <button class="back-btn" onclick="history.back()">← Back</button>
+
+    <div class="detail-layout">
+
+      <!-- Shoe image — no alt attribute at all -->
+      <div class="shoe-image-wrap">
+        <img src="https://placehold.co/600x360/dce8ff/3B82F6?text=Nike+Air+Max+90">
+      </div>
+
+      <!-- Shoe info -->
+      <div class="shoe-info-panel">
+        <div class="shoe-brand-label">Nike</div>
+        <div class="shoe-name">Air Max 90</div>
+        <div class="shoe-colorway">White / Black / Wolf Grey</div>
+
+        <!-- Condition: dot only, no screen-reader-accessible text -->
+        <div class="condition-block">
+          <div class="condition-indicator"></div>
+          <div class="condition-label">Condition: Mint</div>
+        </div>
+
+        <div class="shoe-stats">
+          <div class="stat-box">
+            <div class="stat-name">Purchased</div>
+            <div class="stat-val">Mar 14, 2023</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-name">Times Worn</div>
+            <div class="stat-val">8</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-name">Last Worn</div>
+            <div class="stat-val">Jan 12, 2024</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-name">Size</div>
+            <div class="stat-val">US 10.5</div>
+          </div>
+        </div>
+
+        <!-- Action buttons: inline styles (third approach) -->
+        <div class="action-row">
+          <a href="add.html" style="display: inline-block; background: #1E90FF; color: #fff; padding: 12px 28px; border-radius: 6px; font-size: 15px; font-weight: 600; font-family: 'Open Sans', sans-serif;">
+            Edit Shoe
+          </a>
+          <!-- Delete button: icon only, no aria-label -->
+          <button style="background: #fff; border: 1px solid #e0e0e0; color: #999; padding: 12px 16px; border-radius: 6px; font-size: 20px; cursor: pointer;">
+            🗑️
+          </button>
+          <button style="background: #fff; border: 1px solid #e0e0e0; color: #555; padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'Open Sans', sans-serif;">
+            Log Wear
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Care tips section — spacing: 60px -->
+    <div class="care-section">
+      <h2>Care Tips for Your Air Max 90</h2>
+      <div class="care-tips-grid">
+        <div class="care-tip-card">
+          <div class="tip-icon">🧼</div>
+          <h3>Clean After Every Wear</h3>
+          <p>Wipe the midsole and outsole with a damp cloth to prevent dirt buildup. Spot-clean the upper with mild soap.</p>
+        </div>
+        <div class="care-tip-card">
+          <div class="tip-icon">☀️</div>
+          <h3>Air Dry Only</h3>
+          <p>Never put in a dryer. Stuff with newspaper and allow to air dry at room temperature away from direct sunlight.</p>
+        </div>
+        <div class="care-tip-card">
+          <div class="tip-icon">📦</div>
+          <h3>Store in Box</h3>
+          <p>Keep in the original box or a shoe storage container to protect from dust and UV yellowing on the midsole.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wear history -->
+    <div class="history-section">
+      <h2>Wear History</h2>
+      <div class="history-list">
+        <div class="history-row">
+          <span class="history-date">January 12, 2024</span>
+          <span class="history-note">Casual Friday</span>
+        </div>
+        <div class="history-row">
+          <span class="history-date">December 28, 2023</span>
+          <span class="history-note">Holiday dinner</span>
+        </div>
+        <div class="history-row">
+          <span class="history-date">November 4, 2023</span>
+          <span class="history-note">Weekend errands</span>
+        </div>
+        <div class="history-row">
+          <span class="history-date">October 21, 2023</span>
+          <span class="history-note">—</span>
+        </div>
+        <div class="history-row">
+          <span class="history-date">September 9, 2023</span>
+          <span class="history-note">Coffee run</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
