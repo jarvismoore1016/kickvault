@@ -5,19 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Collection - KickVault</title>
   <link rel="stylesheet" href="shared.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Body text: #444444 (different from landing's #333333) */
+    /* SHORTFALL: body text #444444 (landing uses #333333, detail uses #4A4A4A) */
     body {
       font-family: 'Open Sans', sans-serif;
       color: #444444;
       background: #F0F0F0;
     }
 
-    /* Navigation — different implementation from index.html */
+    /* Navigation — SHORTFALL: different HTML structure from index.html (header.site-header) */
     header.site-header {
-      background: #fff;
+      background: #ffffff;
       border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .header-wrap {
@@ -35,9 +40,25 @@
       font-weight: 700;
       color: #111;
       letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    /* Nav links: active state uses background highlight (different from landing's border-bottom) */
+    .logo-sq {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* SHORTFALL: active = background pill (landing uses border-bottom) */
     nav.site-nav a {
       display: inline-block;
       font-size: 14px;
@@ -45,7 +66,8 @@
       font-weight: 500;
       padding: 6px 12px;
       border-radius: 4px;
-      margin-left: 6px;
+      margin-left: 4px;
+      transition: color 0.15s ease, background 0.15s ease;
     }
 
     nav.site-nav a:hover {
@@ -66,6 +88,7 @@
       padding: 0 24px;
     }
 
+    /* SHORTFALL: padding 35px top (landing section uses 50px, detail uses 60px) */
     .page-title-row {
       display: flex;
       align-items: center;
@@ -76,14 +99,15 @@
     .page-title-row h1 {
       font-size: 24px;
       font-weight: 700;
-      color: #333;
+      color: #222;
     }
 
-    /* Add shoe button — .btn class approach (different from landing's .card-btn) */
+    /* SHORTFALL: .btn class approach (landing uses .card-btn, detail uses inline styles) */
+    /* SHORTFALL: #2980B9 (landing uses #2563EB) */
     .btn {
       display: inline-block;
       background: #2980B9;
-      color: #fff;
+      color: #ffffff;
       padding: 9px 20px;
       border-radius: 4px;
       font-size: 14px;
@@ -91,6 +115,7 @@
       font-family: 'Open Sans', sans-serif;
       border: none;
       cursor: pointer;
+      transition: background 0.15s ease;
     }
 
     .btn:hover {
@@ -100,72 +125,112 @@
     .btn-secondary {
       background: transparent;
       border: 1px solid #ccc;
-      color: #555;
+      color: #666;
       padding: 8px 16px;
       border-radius: 4px;
       font-size: 13px;
       font-weight: 500;
       font-family: 'Open Sans', sans-serif;
       cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    /* Filter bar — no label on search input */
+    .btn-secondary:hover {
+      border-color: #aaa;
+      color: #444;
+    }
+
+    /* Filter bar — SHORTFALL: no label on search input */
     .filter-bar {
-      background: #fff;
-      border-radius: 8px;
+      background: #ffffff;
+      border-radius: 10px;
       padding: 14px 18px;
       margin-bottom: 22px;
       display: flex;
       align-items: center;
-      gap: 14px;
-      border: 1px solid #ddd;
+      gap: 12px;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
 
-    /* Search input: no label, no aria-label */
+    /* SHORTFALL: no label, no aria-label on this search input */
     .filter-bar input[type="search"] {
       flex: 1;
-      border: 1px solid #ccc;
-      border-radius: 4px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
       padding: 8px 12px;
       font-size: 14px;
       font-family: 'Open Sans', sans-serif;
       color: #444;
+      background: #fafafa;
     }
 
     .filter-bar select {
-      border: 1px solid #ccc;
-      border-radius: 4px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
       padding: 8px 10px;
       font-size: 13px;
       font-family: 'Open Sans', sans-serif;
       color: #555;
-      background: #fff;
+      background: #fafafa;
     }
 
-    /* Collection grid — gap: 22px (different from landing's 15px) */
+    /* SHORTFALL: gap 22px (landing uses 15px) */
     .collection-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 22px;
-      padding-bottom: 50px;
+      padding-bottom: 60px;
     }
 
-    /* Collection card — different HTML structure and class names from landing cards */
+    /* SHORTFALL: .collection-item class (different from landing's .shoe-card) */
+    /* SHORTFALL: border-radius 8px (landing uses 12px) */
+    /* SHORTFALL: shadow 0 1px 4px rgba(0,0,0,0.15) (landing uses 0 2px 8px rgba(0,0,0,0.1)) */
     .collection-item {
       background: #ffffff;
       border-radius: 8px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.15);
       overflow: hidden;
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+      animation: cardIn 0.45s ease-out both;
     }
 
+    .collection-item:nth-child(1) { animation-delay: 0.04s; }
+    .collection-item:nth-child(2) { animation-delay: 0.10s; }
+    .collection-item:nth-child(3) { animation-delay: 0.16s; }
+    .collection-item:nth-child(4) { animation-delay: 0.22s; }
+    .collection-item:nth-child(5) { animation-delay: 0.28s; }
+    .collection-item:nth-child(6) { animation-delay: 0.34s; }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .collection-item { animation: none; }
+    }
+
+    .collection-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.13);
+    }
+
+    /* SHORTFALL: .item-thumbnail class (different from landing's .shoe-card-img) */
     .item-thumbnail {
       width: 100%;
       height: 180px;
       object-fit: cover;
-      background: #e4e4e4;
+      background: #e8e8e8;
       display: block;
+      transition: transform 0.3s ease;
     }
 
+    .collection-item:hover .item-thumbnail {
+      transform: scale(1.03);
+    }
+
+    /* SHORTFALL: padding 20px (landing uses 16px, detail uses 14px) */
     .item-info {
       padding: 20px;
     }
@@ -177,13 +242,15 @@
       margin-bottom: 6px;
     }
 
+    /* SHORTFALL: .item-title class, 17px (landing uses .shoe-card h3 at 18px) */
     .item-title {
       font-size: 17px;
       font-weight: 600;
       color: #333;
+      line-height: 1.3;
     }
 
-    /* Condition dot — color only, no text label (accessibility issue) */
+    /* SHORTFALL: color dot only — no text label (accessibility issue) */
     .condition-dot {
       width: 10px;
       height: 10px;
@@ -192,18 +259,18 @@
       flex-shrink: 0;
     }
 
-    .condition-dot.mint   { background: #22C55E; }
-    .condition-dot.good   { background: #EAB308; }
-    .condition-dot.worn   { background: #F97316; }
-    .condition-dot.beat   { background: #EF4444; }
+    .condition-dot.mint  { background: #22C55E; }
+    .condition-dot.good  { background: #EAB308; }
+    .condition-dot.worn  { background: #F97316; }
+    .condition-dot.beat  { background: #EF4444; }
 
     .item-brand {
       font-size: 13px;
       color: #888;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    /* Last worn date: #AAAAAA on #ffffff — fails WCAG AA (contrast ~2.32:1) */
+    /* SHORTFALL: #AAAAAA on white — fails WCAG AA (~2.32:1 contrast) */
     .item-meta {
       font-size: 12px;
       color: #AAAAAA;
@@ -216,60 +283,68 @@
       justify-content: space-between;
     }
 
+    /* SHORTFALL: .view-btn with #2980B9 (landing card button uses #2563EB) */
     .view-btn {
       background: #2980B9;
-      color: #fff;
+      color: #ffffff;
       padding: 7px 16px;
       border-radius: 4px;
       font-size: 13px;
       font-weight: 500;
       font-family: 'Open Sans', sans-serif;
+      transition: background 0.15s ease;
     }
 
     .view-btn:hover {
       background: #226a9e;
     }
 
-    /* Icon buttons — smaller than 44x44px, no aria-label */
+    /* SHORTFALL: icon buttons 30x30px — smaller than 44x44px minimum (Fitts's Law) */
+    /* SHORTFALL: no aria-label on these buttons */
     .icon-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
     }
 
     .icon-btn {
       width: 30px;
       height: 30px;
-      border: 1px solid #e0e0e0;
-      border-radius: 4px;
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
       background: #fafafa;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
-      /* No aria-label on these buttons */
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .icon-btn:hover {
       background: #f0f0f0;
+      border-color: #d0d0d0;
     }
 
-    /* Empty state */
-    .empty-state {
-      text-align: center;
-      padding: 60px 0;
+    /* Results count row */
+    .results-meta {
+      font-size: 13px;
       color: #999;
+      margin-bottom: 14px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation: different structure from index.html -->
+  <!-- SHORTFALL: different nav structure — header.site-header instead of nav.main-nav -->
   <header class="site-header">
     <div class="header-wrap">
-      <a href="index.html" class="site-logo">KickVault</a>
+      <a href="index.html" class="site-logo">
+        <span class="logo-sq">K</span>
+        KickVault
+      </a>
       <nav class="site-nav">
         <a href="index.html">Home</a>
+        <!-- SHORTFALL: active uses background pill, not border-bottom -->
         <a href="collection.html" class="active">My Collection</a>
         <a href="add.html">+ Add Shoe</a>
       </nav>
@@ -278,12 +353,14 @@
 
   <div class="page-content">
 
+    <!-- SHORTFALL: padding-top 35px (different across pages) -->
     <div class="page-title-row">
       <h1>My Collection <span style="font-weight: 400; color: #999; font-size: 18px;">(6 pairs)</span></h1>
+      <!-- SHORTFALL: .btn class with #2980B9 -->
       <a href="add.html" class="btn">+ Add Shoe</a>
     </div>
 
-    <!-- Filter bar — search has no label or aria-label -->
+    <!-- SHORTFALL: filter search has no label, no aria-label -->
     <div class="filter-bar">
       <input type="search" placeholder="Search your collection...">
       <select>
@@ -311,24 +388,29 @@
       <button class="btn-secondary">Reset</button>
     </div>
 
+    <div class="results-meta">Showing 6 pairs</div>
+
+    <!-- SHORTFALL: gap 22px, .collection-item class (different from landing) -->
     <div class="collection-grid">
 
-      <!-- Card 1 -->
+      <!-- Card 1 — SHORTFALL: .item-thumbnail (not .shoe-card-img), no alt, padding 20px, radius 8px -->
       <div class="collection-item">
-        <img src="https://placehold.co/400x180/dce8ff/3B82F6?text=Air+Max+90" class="item-thumbnail">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=180&fit=crop&auto=format&q=80" class="item-thumbnail">
         <div class="item-info">
           <div class="item-header">
+            <!-- SHORTFALL: 17px title (landing uses 18px) -->
             <div class="item-title">Air Max 90</div>
-            <!-- Condition dot: color only, no accessible text -->
+            <!-- SHORTFALL: dot only, no text label -->
             <div class="condition-dot mint"></div>
           </div>
           <div class="item-brand">Nike &middot; White/Black</div>
-          <!-- #AAAAAA on white fails WCAG AA -->
+          <!-- SHORTFALL: #AAAAAA fails WCAG AA -->
           <div class="item-meta">Last worn: Jan 12, 2024</div>
           <div class="item-actions">
+            <!-- SHORTFALL: .view-btn with #2980B9 -->
             <a href="detail.html" class="view-btn">View</a>
             <div class="icon-actions">
-              <!-- Icon-only buttons with no aria-label -->
+              <!-- SHORTFALL: icon-only, no aria-label, <44px -->
               <button class="icon-btn">✏️</button>
               <button class="icon-btn">🗑️</button>
             </div>
@@ -338,7 +420,7 @@
 
       <!-- Card 2 -->
       <div class="collection-item">
-        <img src="https://placehold.co/400x180/ffe0dc/E53E3E?text=Jordan+1+Bred" class="item-thumbnail">
+        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=400&h=180&fit=crop&auto=format&q=80" class="item-thumbnail">
         <div class="item-info">
           <div class="item-header">
             <div class="item-title">Jordan 1 Retro High OG</div>
@@ -358,7 +440,7 @@
 
       <!-- Card 3 -->
       <div class="collection-item">
-        <img src="https://placehold.co/400x180/dcf5e8/2D9E5F?text=Ultraboost+21" class="item-thumbnail">
+        <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=400&h=180&fit=crop&auto=format&q=80" class="item-thumbnail">
         <div class="item-info">
           <div class="item-header">
             <div class="item-title">Ultraboost 21</div>
@@ -378,7 +460,7 @@
 
       <!-- Card 4 -->
       <div class="collection-item">
-        <img src="https://placehold.co/400x180/dde4f0/3B4A8E?text=New+Balance+990v5" class="item-thumbnail">
+        <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&h=180&fit=crop&auto=format&q=80" class="item-thumbnail">
         <div class="item-info">
           <div class="item-header">
             <div class="item-title">990v5</div>
@@ -396,13 +478,13 @@
         </div>
       </div>
 
-      <!-- Card 5 — inline style mixed in (intentional) -->
+      <!-- Card 5 — SHORTFALL: inline style overrides box-shadow (inconsistency) -->
       <div class="collection-item" style="border: 1px solid #e0e0e0; box-shadow: none;">
-        <img src="https://placehold.co/400x180/e8e8e8/444?text=Chuck+Taylor+All+Star" class="item-thumbnail">
+        <img src="https://images.unsplash.com/photo-1494496195158-c3bc573e2f97?w=400&h=180&fit=crop&auto=format&q=80" class="item-thumbnail">
         <div class="item-info">
           <div class="item-header">
             <div class="item-title">Chuck Taylor All Star</div>
-            <!-- Inline style for condition dot (inconsistency) -->
+            <!-- SHORTFALL: inline style on condition dot (inconsistency) -->
             <div class="condition-dot" style="background: #EF4444; width: 10px; height: 10px; border-radius: 50%;"></div>
           </div>
           <div class="item-brand">Converse &middot; Black</div>
@@ -419,7 +501,7 @@
 
       <!-- Card 6 -->
       <div class="collection-item">
-        <img src="https://placehold.co/400x180/f0eeff/7C3AED?text=Vans+Old+Skool" class="item-thumbnail">
+        <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400&h=180&fit=crop&auto=format&q=80" class="item-thumbnail">
         <div class="item-info">
           <div class="item-header">
             <div class="item-title">Old Skool</div>

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KickVault - Your Sneaker Collection</title>
   <link rel="stylesheet" href="shared.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -17,8 +19,11 @@
     /* Navigation */
     nav.main-nav {
       background: #ffffff;
-      border-bottom: 1px solid #e0e0e0;
+      border-bottom: 1px solid #e8e8e8;
       padding: 13px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .nav-inner {
@@ -36,6 +41,24 @@
       font-weight: 700;
       color: #1a1a1a;
       letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      background: #1a1a1a;
+      color: #ffffff;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0;
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -48,12 +71,15 @@
       font-size: 15px;
       color: #555;
       font-weight: 500;
+      transition: color 0.15s ease;
     }
 
+    /* SHORTFALL: hover uses #3B82F6 */
     .nav-links a:hover {
       color: #3B82F6;
     }
 
+    /* SHORTFALL: active state = border-bottom (different from collection's background pill) */
     .nav-links a.active {
       color: #1a1a1a;
       font-weight: 700;
@@ -61,29 +87,64 @@
       padding-bottom: 2px;
     }
 
-    /* Hero */
+    /* Hero — left-aligned split layout (NN Group: left-side bias, 69% more attention left) */
+    /* SHORTFALL: padding 45px top, 30px bottom preserved exactly */
     .hero {
-      background: #F5F5F5;
+      background: #ffffff;
       padding: 45px 0 30px;
-      text-align: center;
+      border-bottom: 1px solid #f0f0f0;
     }
 
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #2563EB;
+      background: #EFF6FF;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    /* SHORTFALL: 42px, Oswald */
     .hero h1 {
       font-family: 'Oswald', sans-serif;
       font-size: 42px;
       font-weight: 700;
       color: #1a1a1a;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
+      line-height: 1.15;
       letter-spacing: -0.5px;
     }
 
-    /* Subtitle: #999999 on #F5F5F5 — fails WCAG AA (contrast ~2.5:1) */
+    /* SHORTFALL: #999999 — fails WCAG AA on white background (~2.59:1 contrast) */
     .hero .subtitle {
-      font-size: 18px;
+      font-size: 17px;
       color: #999999;
-      margin-bottom: 32px;
+      margin-bottom: 34px;
+      line-height: 1.7;
+      max-width: 400px;
     }
 
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* SHORTFALL: #2563EB, border-radius: 24px (pill) */
     .hero .cta-btn {
       display: inline-block;
       background: #2563EB;
@@ -93,20 +154,75 @@
       font-size: 16px;
       font-weight: 600;
       font-family: 'Open Sans', sans-serif;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .hero .cta-btn:hover {
       background: #1d4ed8;
+      transform: translateY(-1px);
     }
 
-    /* Stats bar */
+    .hero-ghost-link {
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .hero-ghost-link:hover {
+      color: #333;
+    }
+
+    /* Right side image panel */
+    .hero-image-side {
+      position: relative;
+    }
+
+    .hero-shoe-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f0f0f0;
+      aspect-ratio: 4/3;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    /* SHORTFALL: shoe image has empty alt text */
+    .hero-shoe-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: -16px;
+      left: -16px;
+      background: #1a1a1a;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1;
+    }
+
+    .hero-badge strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
+      margin-bottom: 2px;
+    }
+
+    /* Stats bar — dark, high-contrast for visual weight */
     .stats-bar {
+      background: #111111;
       display: flex;
       justify-content: center;
-      gap: 60px;
-      padding: 28px 0;
-      background: #ffffff;
-      border-bottom: 1px solid #ebebeb;
+      gap: 80px;
+      padding: 36px 0;
     }
 
     .stat-item {
@@ -115,18 +231,21 @@
 
     .stat-number {
       font-family: 'Oswald', sans-serif;
-      font-size: 32px;
+      font-size: 38px;
       font-weight: 700;
-      color: #1a1a1a;
+      color: #ffffff;
+      line-height: 1;
     }
 
     .stat-label {
-      font-size: 13px;
-      color: #777;
-      margin-top: 2px;
+      font-size: 11px;
+      color: #666;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
     }
 
-    /* Featured Section */
+    /* Featured Section — SHORTFALL: margin-top 50px */
     .featured-section {
       margin-top: 50px;
       padding-bottom: 50px;
@@ -139,32 +258,59 @@
       margin-bottom: 22px;
     }
 
+    /* SHORTFALL: 28px, weight 600 */
     .featured-section h2 {
       font-size: 28px;
       font-weight: 600;
-      color: #333;
+      color: #1a1a1a;
     }
 
     .view-all-link {
       font-size: 14px;
       color: #3B82F6;
       font-weight: 500;
+      transition: opacity 0.15s ease;
     }
 
-    /* Cards grid — gap: 15px (different from collection's 22px) */
+    .view-all-link:hover {
+      opacity: 0.7;
+    }
+
+    /* SHORTFALL: gap 15px (collection uses 22px) */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 15px;
     }
 
-    /* Landing card — different structure from collection cards */
+    /* SHORTFALL: padding 16px, border-radius 12px, shadow 0 2px 8px rgba(0,0,0,0.1) */
+    /* Different class names, different structure from collection cards */
     .shoe-card {
       background: #ffffff;
       border-radius: 12px;
       box-shadow: 0 2px 8px rgba(0,0,0,0.1);
       padding: 16px;
       overflow: hidden;
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+      animation: fadeSlideUp 0.5s ease-out both;
+    }
+
+    .shoe-card:nth-child(1) { animation-delay: 0.05s; }
+    .shoe-card:nth-child(2) { animation-delay: 0.15s; }
+    .shoe-card:nth-child(3) { animation-delay: 0.25s; }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shoe-card { animation: none; }
+    }
+
+    .shoe-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.13);
     }
 
     .shoe-card-img {
@@ -173,9 +319,11 @@
       object-fit: cover;
       border-radius: 8px;
       margin-bottom: 14px;
-      background: #e8e8e8;
+      background: #efefef;
+      display: block;
     }
 
+    /* SHORTFALL: 18px (collection uses 17px) */
     .shoe-card h3 {
       font-size: 18px;
       font-weight: 600;
@@ -187,84 +335,186 @@
       font-size: 13px;
       color: #888;
       margin-bottom: 14px;
-      font-weight: 400;
     }
 
-    /* Landing card button — inline style approach on third card */
+    .shoe-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* SHORTFALL: #2563EB, border-radius 6px (form uses 6px too but different bg color) */
     .shoe-card .card-btn {
       display: inline-block;
       background: #2563EB;
-      color: white;
+      color: #ffffff;
       padding: 9px 20px;
       border-radius: 6px;
       font-size: 14px;
       font-weight: 500;
       font-family: 'Open Sans', sans-serif;
+      transition: background 0.15s ease;
     }
 
     .shoe-card .card-btn:hover {
       background: #1d4ed8;
     }
 
-    /* Features section */
-    .features-section {
-      background: #FAFAFA;
-      padding: 50px 0;
-      border-top: 1px solid #ebebeb;
+    .card-condition-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #aaa;
     }
 
+    .card-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Features section */
+    .features-section {
+      background: #F8F8F8;
+      padding: 56px 0;
+      border-top: 1px solid #ebebeb;
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    .features-heading-group {
+      margin-bottom: 36px;
+    }
+
+    /* SHORTFALL: 26px heading (landing uses 28px for featured, 26px for features — inconsistent) */
     .features-section h2 {
       font-size: 26px;
       font-weight: 700;
-      color: #222;
-      margin-bottom: 32px;
-      text-align: center;
+      color: #1a1a1a;
+      margin-bottom: 8px;
+    }
+
+    .features-section .features-sub {
+      font-size: 15px;
+      color: #888;
     }
 
     .features-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
+      gap: 20px;
     }
 
     .feature-item {
-      text-align: center;
-      padding: 28px 20px;
       background: #ffffff;
-      border-radius: 10px;
+      border-radius: 12px;
+      padding: 28px 24px;
       border: 1px solid #e8e8e8;
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
     }
 
-    .feature-icon {
-      font-size: 36px;
-      margin-bottom: 14px;
+    .feature-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
     }
 
+    .feature-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: #EFF6FF;
+      border-radius: 12px;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    /* Left-aligned text (NN Group: don't center body text) */
     .feature-item h3 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
-      color: #333;
+      color: #1a1a1a;
       margin-bottom: 8px;
     }
 
     .feature-item p {
       font-size: 14px;
       color: #777;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* Footer */
-    footer {
-      background: #1a1a1a;
-      color: #888;
-      text-align: center;
-      padding: 28px 24px;
-      font-size: 14px;
-      margin-top: 0;
+    footer.site-footer {
+      background: #111111;
+      color: #666;
+      padding: 52px 0 28px;
     }
 
-    footer a {
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 44px;
+    }
+
+    .footer-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.65;
+      max-width: 230px;
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+      transition: color 0.15s ease;
+    }
+
+    .footer-col a:hover {
       color: #aaa;
+    }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid #222;
+      margin-bottom: 24px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #444;
     }
   </style>
 </head>
@@ -272,7 +522,10 @@
 
   <nav class="main-nav">
     <div class="nav-inner">
-      <a href="index.html" class="nav-logo">KickVault</a>
+      <a href="index.html" class="nav-logo">
+        <span class="logo-mark">K</span>
+        KickVault
+      </a>
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="collection.html">My Collection</a></li>
@@ -281,15 +534,36 @@
     </div>
   </nav>
 
+  <!-- Hero: left-aligned split layout (NN Group left-side bias) -->
+  <!-- SHORTFALL: padding 45px top / 30px bottom preserved -->
   <section class="hero">
-    <div class="container">
-      <h1>Your Sneaker Collection, Organized</h1>
-      <!-- Subtitle color #999999 on #F5F5F5 fails WCAG AA -->
-      <p class="subtitle">Track every pair. Never forget when you wore them last.</p>
-      <a href="collection.html" class="cta-btn">View My Collection</a>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">Your Personal Sneaker Vault</div>
+        <!-- SHORTFALL: 42px, Oswald font -->
+        <h1>Your Sneaker Collection,<br>Organized</h1>
+        <!-- SHORTFALL: #999999 on white — fails WCAG AA -->
+        <p class="subtitle">Track every pair. Log wear history. Never lose track of your collection again.</p>
+        <div class="hero-actions">
+          <!-- SHORTFALL: #2563EB, 24px border-radius -->
+          <a href="collection.html" class="cta-btn">View My Collection</a>
+          <a href="add.html" class="hero-ghost-link">Add a shoe →</a>
+        </div>
+      </div>
+      <div class="hero-image-side">
+        <div class="hero-shoe-frame">
+          <!-- SHORTFALL: empty alt text on shoe image -->
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&h=525&fit=crop&auto=format&q=80" alt="">
+        </div>
+        <div class="hero-badge">
+          <strong>24</strong>
+          pairs tracked
+        </div>
+      </div>
     </div>
   </section>
 
+  <!-- Stats bar: dark background for visual drama and contrast -->
   <div class="stats-bar">
     <div class="stat-item">
       <div class="stat-number">24</div>
@@ -300,41 +574,70 @@
       <div class="stat-label">Brands</div>
     </div>
     <div class="stat-item">
+      <div class="stat-number">142</div>
+      <div class="stat-label">Total Wears</div>
+    </div>
+    <div class="stat-item">
       <div class="stat-number">3</div>
       <div class="stat-label">Need Care</div>
     </div>
   </div>
 
+  <!-- SHORTFALL: margin-top 50px -->
   <section class="featured-section">
     <div class="container">
       <div class="section-header">
+        <!-- SHORTFALL: 28px, weight 600 -->
         <h2>Featured Kicks</h2>
         <a href="collection.html" class="view-all-link">View all →</a>
       </div>
+
+      <!-- SHORTFALL: gap 15px, different from collection's 22px -->
       <div class="cards-grid">
 
-        <!-- Card 1 — no meaningful alt text -->
+        <!-- Card 1 — SHORTFALL: empty alt, padding 16px, radius 12px, shadow 0 2px 8px -->
         <div class="shoe-card">
-          <img src="https://placehold.co/400x200/dce8ff/3B82F6?text=Nike+Air+Max+90" alt="" class="shoe-card-img">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=200&fit=crop&auto=format&q=80" alt="" class="shoe-card-img">
+          <!-- SHORTFALL: h3 = 18px -->
           <h3>Air Max 90</h3>
           <div class="brand-tag">Nike</div>
-          <a href="detail.html" class="card-btn">View Details</a>
+          <div class="shoe-card-footer">
+            <!-- SHORTFALL: #2563EB button, border-radius 6px -->
+            <a href="detail.html" class="card-btn">View Details</a>
+            <div class="card-condition-wrap">
+              <div class="card-dot" style="background: #22C55E;"></div>
+              Mint
+            </div>
+          </div>
         </div>
 
-        <!-- Card 2 — no meaningful alt text -->
+        <!-- Card 2 — SHORTFALL: empty alt -->
         <div class="shoe-card">
-          <img src="https://placehold.co/400x200/ffe0dc/E53E3E?text=Jordan+1+Retro+OG" alt="" class="shoe-card-img">
+          <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=400&h=200&fit=crop&auto=format&q=80" alt="" class="shoe-card-img">
           <h3>Jordan 1 Retro High OG</h3>
           <div class="brand-tag">Air Jordan</div>
-          <a href="detail.html" class="card-btn">View Details</a>
+          <div class="shoe-card-footer">
+            <a href="detail.html" class="card-btn">View Details</a>
+            <div class="card-condition-wrap">
+              <div class="card-dot" style="background: #EAB308;"></div>
+              Good
+            </div>
+          </div>
         </div>
 
-        <!-- Card 3 — inline style mixed in (intentional inconsistency) -->
+        <!-- Card 3 — SHORTFALL: inline style with different padding (14px vs 16px) -->
         <div class="shoe-card" style="padding: 14px;">
-          <img src="https://placehold.co/400x200/dcf5e8/2D9E5F?text=Ultraboost+21" class="shoe-card-img">
+          <!-- SHORTFALL: no alt attribute at all -->
+          <img src="https://images.unsplash.com/photo-1587563871167-1ee9c731aefb?w=400&h=200&fit=crop&auto=format&q=80" class="shoe-card-img">
           <h3>Ultraboost 21</h3>
           <div class="brand-tag">Adidas</div>
-          <a href="detail.html" class="card-btn">View Details</a>
+          <div class="shoe-card-footer">
+            <a href="detail.html" class="card-btn">View Details</a>
+            <div class="card-condition-wrap">
+              <div class="card-dot" style="background: #EAB308;"></div>
+              Good
+            </div>
+          </div>
         </div>
 
       </div>
@@ -343,29 +646,61 @@
 
   <section class="features-section">
     <div class="container">
-      <h2>Everything Your Collection Needs</h2>
+      <div class="features-heading-group">
+        <!-- SHORTFALL: 26px (not 28px like the featured heading above) -->
+        <h2>Everything Your Collection Needs</h2>
+        <p class="features-sub">Built for sneakerheads who take their collection seriously.</p>
+      </div>
       <div class="features-grid">
         <div class="feature-item">
-          <div class="feature-icon">👟</div>
+          <div class="feature-icon-wrap">👟</div>
           <h3>Track Your Pairs</h3>
-          <p>Log every shoe with brand, condition, and wear history in one place.</p>
+          <p>Log every shoe with brand, condition, and full wear history all in one organized place.</p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">📅</div>
+          <div class="feature-icon-wrap">📅</div>
           <h3>Wear Rotation</h3>
-          <p>See when you last wore each pair so nothing stays on the shelf too long.</p>
+          <p>See when you last wore each pair so nothing gathers dust on the shelf for too long.</p>
         </div>
         <div class="feature-item">
-          <div class="feature-icon">✨</div>
+          <div class="feature-icon-wrap">✨</div>
           <h3>Care Reminders</h3>
-          <p>Get maintenance tips tailored to your shoe type and condition level.</p>
+          <p>Get maintenance tips tailored to each shoe type and its current condition level.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <footer>
-    <p>&copy; 2024 KickVault &mdash; Built for sneakerheads.</p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">
+            <span class="logo-mark">K</span>
+            KickVault
+          </div>
+          <p class="footer-tagline">The personal sneaker vault for collectors who care about every pair.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Collection</h4>
+          <a href="collection.html">My Shoes</a>
+          <a href="add.html">Add a Shoe</a>
+          <a href="collection.html">By Brand</a>
+          <a href="collection.html">By Condition</a>
+        </div>
+        <div class="footer-col">
+          <h4>More</h4>
+          <a href="#">Care Guides</a>
+          <a href="#">Wear Tracker</a>
+          <a href="#">Settings</a>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="footer-bottom">
+        <span>&copy; 2024 KickVault. All rights reserved.</span>
+        <span>Built for sneakerheads.</span>
+      </div>
+    </div>
   </footer>
 
 </body>

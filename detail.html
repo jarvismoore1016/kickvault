@@ -5,20 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Air Max 90 - KickVault</title>
   <link rel="stylesheet" href="shared.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Body text: #4A4A4A (different from landing #333333 and collection #444444) */
+    /* SHORTFALL: body text #4A4A4A (landing: #333333, collection: #444444) */
     body {
       font-family: 'Open Sans', sans-serif;
       color: #4A4A4A;
       background: #FAFAFA;
     }
 
-    /* Navigation — third different implementation: div.navbar */
+    /* Navigation — SHORTFALL: third implementation using div.navbar (not nav or header) */
     div.navbar {
       background: #ffffff;
       border-bottom: 1px solid #e8e8e8;
       padding: 13px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .navbar-content {
@@ -33,6 +38,22 @@
       font-size: 20px;
       font-weight: 700;
       color: #111;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-sq {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .navbar-links {
@@ -40,17 +61,19 @@
       gap: 24px;
     }
 
-    /* Active state: no border, no background — just bold color (different from other pages) */
     .navbar-links a {
       font-size: 14px;
       color: #666;
       font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .navbar-links a:hover {
       color: #3B82F6;
     }
 
+    /* SHORTFALL: active class is .current (not .active) — different from other pages */
+    /* SHORTFALL: active = bold color only, no border or background highlight */
     .navbar-links a.current {
       color: #111;
       font-weight: bold;
@@ -64,16 +87,24 @@
     }
 
     .breadcrumb {
-      padding: 24px 0 20px;
+      padding: 24px 0 16px;
       font-size: 13px;
-      color: #999;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .breadcrumb a {
       color: #3B82F6;
+      transition: opacity 0.15s ease;
     }
 
-    /* Back button — icon only, no aria-label */
+    .breadcrumb a:hover {
+      opacity: 0.7;
+    }
+
+    /* SHORTFALL: back button — no aria-label, just an arrow character */
     .back-btn {
       display: inline-flex;
       align-items: center;
@@ -84,81 +115,89 @@
       background: none;
       border: none;
       cursor: pointer;
-      padding: 0;
+      padding: 6px 0;
       font-family: 'Open Sans', sans-serif;
+      transition: color 0.15s ease;
     }
 
     .back-btn:hover {
-      color: #333;
+      color: #222;
     }
 
-    /* Detail layout: two-column */
+    /* Detail layout */
+    /* SHORTFALL: margin-bottom 60px (section spacing inconsistency) */
     .detail-layout {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 40px;
+      gap: 48px;
       margin-bottom: 60px;
     }
 
-    /* Main image */
+    /* SHORTFALL: uses border instead of box-shadow (different from other card treatments) */
     .shoe-image-wrap {
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
-      background: #e8e8e8;
-      /* No box-shadow — uses border instead for similar visual effect */
+      background: #f0f0f0;
       border: 1px solid #e0e0e0;
+      position: relative;
     }
 
+    /* SHORTFALL: no alt attribute at all on this image */
     .shoe-image-wrap img {
       width: 100%;
-      height: 360px;
+      height: 400px;
       object-fit: cover;
-      /* no alt attribute at all */
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .shoe-image-wrap:hover img {
+      transform: scale(1.04);
     }
 
     /* Info panel */
     .shoe-info-panel {
       display: flex;
       flex-direction: column;
-      gap: 0;
     }
 
     .shoe-brand-label {
-      font-size: 13px;
-      color: #999;
+      font-size: 12px;
+      color: #aaa;
       text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
+      letter-spacing: 1.5px;
+      margin-bottom: 10px;
     }
 
     .shoe-name {
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
       color: #1a1a1a;
       margin-bottom: 6px;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .shoe-colorway {
       font-size: 15px;
-      color: #777;
+      color: #888;
       margin-bottom: 28px;
     }
 
-    /* Condition — dot + no readable text label (same accessibility issue as collection) */
+    /* SHORTFALL: condition dot with no screen-reader text */
     .condition-block {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 14px 16px;
-      background: #f0f8f0;
+      padding: 13px 16px;
+      background: #f0f9f4;
       border-radius: 8px;
+      border: 1px solid #d1fae5;
       margin-bottom: 24px;
     }
 
     .condition-indicator {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       background: #22C55E;
       border-radius: 50%;
       flex-shrink: 0;
@@ -167,111 +206,118 @@
     .condition-label {
       font-size: 14px;
       font-weight: 600;
-      color: #333;
+      color: #166534;
     }
 
-    /* Stats grid */
+    /* SHORTFALL: stat-box padding 14px (landing card: 16px, collection card: 20px) */
+    /* SHORTFALL: shadow 0 4px 16px rgba(0,0,0,0.08) — different from other pages */
     .shoe-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 12px;
       margin-bottom: 28px;
     }
 
     .stat-box {
-      /* padding: 14px — different from landing's 16px and collection's 20px */
       padding: 14px;
       background: #ffffff;
-      border: 1px solid #e4e4e4;
+      border: 1px solid #ebebeb;
       border-radius: 8px;
-      /* shadow: 0 4px 16px rgba(0,0,0,0.08) — different from other pages */
       box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     }
 
     .stat-box .stat-name {
       font-size: 11px;
-      color: #999;
+      color: #bbb;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
 
     .stat-box .stat-val {
       font-size: 16px;
       font-weight: 600;
-      color: #333;
+      color: #222;
     }
 
-    /* Action buttons — using inline styles (third approach to button styling) */
+    /* SHORTFALL: action buttons use inline styles (third button styling approach) */
     .action-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    /* Care tips section — section spacing: 60px (different from landing's 50px and collection's 35px) */
+    /* SHORTFALL: care section margin-top 60px */
     .care-section {
       margin-top: 60px;
-      padding-bottom: 60px;
+      padding-bottom: 40px;
     }
 
+    /* SHORTFALL: heading 24px (landing features: 26px, landing featured: 28px) */
     .care-section h2 {
-      /* Section heading: 24px (different across pages) */
       font-size: 24px;
       font-weight: 600;
-      color: #333;
+      color: #222;
       margin-bottom: 20px;
     }
 
     .care-tips-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
 
     .care-tip-card {
       background: #ffffff;
       border: 1px solid #e8e8e8;
-      border-radius: 10px;
-      padding: 20px;
+      border-radius: 12px;
+      padding: 22px 20px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease-out;
+    }
+
+    .care-tip-card:hover {
+      transform: translateY(-3px);
     }
 
     .care-tip-card .tip-icon {
-      font-size: 24px;
-      margin-bottom: 10px;
+      font-size: 26px;
+      margin-bottom: 12px;
+      display: block;
     }
 
     .care-tip-card h3 {
       font-size: 15px;
       font-weight: 600;
-      color: #333;
+      color: #222;
       margin-bottom: 8px;
     }
 
     .care-tip-card p {
-      font-size: 14px;
+      font-size: 13px;
       color: #777;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     /* Wear history */
+    /* SHORTFALL: margin-top 40px */
     .history-section {
       margin-top: 40px;
       padding-bottom: 60px;
     }
 
+    /* SHORTFALL: heading 26px (yet another size) */
     .history-section h2 {
-      /* Section heading: 26px (yet another size) */
       font-size: 26px;
       font-weight: 600;
-      color: #222;
-      margin-bottom: 18px;
+      color: #1a1a1a;
+      margin-bottom: 16px;
     }
 
     .history-list {
       background: #ffffff;
       border: 1px solid #e4e4e4;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
     }
 
@@ -279,35 +325,58 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid #f0f0f0;
+      padding: 14px 20px;
+      border-bottom: 1px solid #f5f5f5;
       font-size: 14px;
+      transition: background 0.1s ease;
     }
 
     .history-row:last-child {
       border-bottom: none;
     }
 
+    .history-row:hover {
+      background: #fafafa;
+    }
+
     .history-date {
-      color: #555;
+      color: #444;
+      font-weight: 500;
     }
 
     .history-note {
-      color: #999;
+      color: #aaa;
       font-size: 13px;
+    }
+
+    .history-wear-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: #f0f0f0;
+      border-radius: 50%;
+      font-size: 11px;
+      color: #888;
+      font-weight: 600;
+      margin-right: 12px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation: third different implementation -->
+  <!-- SHORTFALL: third nav implementation — div.navbar (not nav or header.site-header) -->
   <div class="navbar">
     <div class="navbar-content">
-      <a href="index.html" class="brand-name">KickVault</a>
+      <a href="index.html" class="brand-name">
+        <span class="logo-sq">K</span>
+        KickVault
+      </a>
       <div class="navbar-links">
         <a href="index.html">Home</a>
         <a href="collection.html">My Collection</a>
-        <!-- 'current' class instead of 'active' — inconsistency -->
+        <!-- SHORTFALL: class is .current not .active — inconsistency -->
         <a href="add.html" class="current">+ Add Shoe</a>
       </div>
     </div>
@@ -316,31 +385,33 @@
   <div class="detail-page">
 
     <div class="breadcrumb">
-      <a href="collection.html">My Collection</a> &rsaquo; Air Max 90
+      <a href="collection.html">My Collection</a>
+      <span>›</span>
+      <span>Air Max 90</span>
     </div>
 
-    <!-- Back button: icon only, no aria-label -->
-    <button class="back-btn" onclick="history.back()">← Back</button>
+    <!-- SHORTFALL: back button with no aria-label -->
+    <button class="back-btn" onclick="history.back()">← Back to collection</button>
 
     <div class="detail-layout">
 
-      <!-- Shoe image — no alt attribute at all -->
       <div class="shoe-image-wrap">
-        <img src="https://placehold.co/600x360/dce8ff/3B82F6?text=Nike+Air+Max+90">
+        <!-- SHORTFALL: no alt attribute at all -->
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&h=400&fit=crop&auto=format&q=80">
       </div>
 
-      <!-- Shoe info -->
       <div class="shoe-info-panel">
         <div class="shoe-brand-label">Nike</div>
         <div class="shoe-name">Air Max 90</div>
         <div class="shoe-colorway">White / Black / Wolf Grey</div>
 
-        <!-- Condition: dot only, no screen-reader-accessible text -->
+        <!-- SHORTFALL: condition dot only — no accessible text for color meaning -->
         <div class="condition-block">
           <div class="condition-indicator"></div>
           <div class="condition-label">Condition: Mint</div>
         </div>
 
+        <!-- SHORTFALL: stat-box padding 14px, shadow 0 4px 16px -->
         <div class="shoe-stats">
           <div class="stat-box">
             <div class="stat-name">Purchased</div>
@@ -360,67 +431,84 @@
           </div>
         </div>
 
-        <!-- Action buttons: inline styles (third approach) -->
+        <!-- SHORTFALL: inline styles on buttons (third button approach) -->
+        <!-- SHORTFALL: #1E90FF (different from #2563EB on landing, #2980B9 on collection) -->
         <div class="action-row">
-          <a href="add.html" style="display: inline-block; background: #1E90FF; color: #fff; padding: 12px 28px; border-radius: 6px; font-size: 15px; font-weight: 600; font-family: 'Open Sans', sans-serif;">
+          <a href="add.html" style="display: inline-block; background: #1E90FF; color: #fff; padding: 12px 28px; border-radius: 6px; font-size: 15px; font-weight: 600; font-family: 'Open Sans', sans-serif; transition: background 0.15s ease;">
             Edit Shoe
           </a>
-          <!-- Delete button: icon only, no aria-label -->
-          <button style="background: #fff; border: 1px solid #e0e0e0; color: #999; padding: 12px 16px; border-radius: 6px; font-size: 20px; cursor: pointer;">
-            🗑️
-          </button>
-          <button style="background: #fff; border: 1px solid #e0e0e0; color: #555; padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'Open Sans', sans-serif;">
+          <button style="background: #fff; border: 1px solid #e0e0e0; color: #555; padding: 12px 20px; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: 'Open Sans', sans-serif; transition: background 0.15s ease, border-color 0.15s ease;">
             Log Wear
+          </button>
+          <!-- SHORTFALL: delete icon-only button with no aria-label -->
+          <button style="background: #fff; border: 1px solid #e8e8e8; color: #bbb; padding: 12px 14px; border-radius: 6px; font-size: 18px; cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease;">
+            🗑️
           </button>
         </div>
 
       </div>
     </div>
 
-    <!-- Care tips section — spacing: 60px -->
+    <!-- SHORTFALL: margin-top 60px (section spacing inconsistency across pages) -->
     <div class="care-section">
+      <!-- SHORTFALL: h2 = 24px -->
       <h2>Care Tips for Your Air Max 90</h2>
       <div class="care-tips-grid">
         <div class="care-tip-card">
-          <div class="tip-icon">🧼</div>
+          <span class="tip-icon">🧼</span>
           <h3>Clean After Every Wear</h3>
-          <p>Wipe the midsole and outsole with a damp cloth to prevent dirt buildup. Spot-clean the upper with mild soap.</p>
+          <p>Wipe the midsole and outsole with a damp cloth. Spot-clean the upper with mild soap and a soft brush.</p>
         </div>
         <div class="care-tip-card">
-          <div class="tip-icon">☀️</div>
+          <span class="tip-icon">☀️</span>
           <h3>Air Dry Only</h3>
-          <p>Never put in a dryer. Stuff with newspaper and allow to air dry at room temperature away from direct sunlight.</p>
+          <p>Never use a dryer. Stuff with newspaper and air dry at room temperature away from direct sunlight.</p>
         </div>
         <div class="care-tip-card">
-          <div class="tip-icon">📦</div>
+          <span class="tip-icon">📦</span>
           <h3>Store in Box</h3>
-          <p>Keep in the original box or a shoe storage container to protect from dust and UV yellowing on the midsole.</p>
+          <p>Keep in the original box or a storage container to protect from dust and UV yellowing on the midsole.</p>
         </div>
       </div>
     </div>
 
-    <!-- Wear history -->
     <div class="history-section">
+      <!-- SHORTFALL: h2 = 26px (yet another inconsistent size) -->
       <h2>Wear History</h2>
       <div class="history-list">
         <div class="history-row">
-          <span class="history-date">January 12, 2024</span>
+          <div style="display:flex; align-items:center;">
+            <span class="history-wear-count">8</span>
+            <span class="history-date">January 12, 2024</span>
+          </div>
           <span class="history-note">Casual Friday</span>
         </div>
         <div class="history-row">
-          <span class="history-date">December 28, 2023</span>
+          <div style="display:flex; align-items:center;">
+            <span class="history-wear-count">7</span>
+            <span class="history-date">December 28, 2023</span>
+          </div>
           <span class="history-note">Holiday dinner</span>
         </div>
         <div class="history-row">
-          <span class="history-date">November 4, 2023</span>
+          <div style="display:flex; align-items:center;">
+            <span class="history-wear-count">6</span>
+            <span class="history-date">November 4, 2023</span>
+          </div>
           <span class="history-note">Weekend errands</span>
         </div>
         <div class="history-row">
-          <span class="history-date">October 21, 2023</span>
+          <div style="display:flex; align-items:center;">
+            <span class="history-wear-count">5</span>
+            <span class="history-date">October 21, 2023</span>
+          </div>
           <span class="history-note">—</span>
         </div>
         <div class="history-row">
-          <span class="history-date">September 9, 2023</span>
+          <div style="display:flex; align-items:center;">
+            <span class="history-wear-count">4</span>
+            <span class="history-date">September 9, 2023</span>
+          </div>
           <span class="history-note">Coffee run</span>
         </div>
       </div>

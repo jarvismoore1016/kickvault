@@ -5,23 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Add a Shoe - KickVault</title>
   <link rel="stylesheet" href="shared.css">
-  <!-- Body font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- SHORTFALL: two separate Google Font links (body font + form font) -->
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- Form font: third different Google Font -->
+  <!-- SHORTFALL: Roboto = third different font family (hero uses Oswald, body uses Open Sans) -->
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
+    /* SHORTFALL: body text #444 (different from #333333, #444444, #4A4A4A on other pages) */
     body {
       font-family: 'Open Sans', sans-serif;
-      /* Body text on this page: mixed #444 and #4A4A4A inline */
       color: #444;
       background: #F8F8F8;
     }
 
-    /* Navigation — fourth different implementation: plain <nav>, inline styles used throughout */
+    /* Navigation — SHORTFALL: fourth different implementation, plain <nav> with no class */
     nav {
       background: #ffffff;
       border-bottom: 1px solid #ddd;
       padding: 13px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
     .nav-row {
@@ -36,6 +41,22 @@
       font-size: 20px;
       font-weight: 700;
       color: #1a1a1a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-sq {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: #1a1a1a;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     .nav-row a {
@@ -43,76 +64,103 @@
       color: #555;
       font-weight: 500;
       margin-left: 20px;
+      transition: color 0.15s ease;
     }
 
     .nav-row a:hover {
       color: #3B82F6;
     }
 
-    /* Active state: bold with color, no border or background */
+    /* SHORTFALL: active = .here class (not .active or .current) + color only, no border/bg */
     .nav-row a.here {
       color: #2563EB;
       font-weight: 700;
     }
 
-    /* Page layout */
+    /* Page */
     .form-page {
-      max-width: 640px;
-      margin: 40px auto;
-      padding: 0 24px 60px;
+      max-width: 660px;
+      margin: 44px auto;
+      padding: 0 24px 80px;
     }
 
+    .form-page-header {
+      margin-bottom: 28px;
+    }
+
+    /* SHORTFALL: heading 28px, weight 600 */
     .form-page h1 {
-      /* Heading size: 28px — same as landing but different weight */
       font-size: 28px;
       font-weight: 600;
-      color: #333;
-      margin-bottom: 8px;
+      color: #222;
+      margin-bottom: 6px;
     }
 
     .form-page .page-desc {
       font-size: 14px;
-      color: #888;
-      margin-bottom: 32px;
+      color: #999;
+    }
+
+    /* Step indicator */
+    .step-indicator {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+
+    .step-pip {
+      height: 4px;
+      border-radius: 2px;
+      flex: 1;
+      background: #e0e0e0;
+    }
+
+    .step-pip.active {
+      background: #2563EB;
     }
 
     .form-card {
       background: #ffffff;
-      border-radius: 10px;
-      border: 1px solid #e0e0e0;
+      border-radius: 12px;
+      border: 1px solid #e4e4e4;
       padding: 32px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
     }
 
-    /* Form section label — uses Roboto (third font family) */
+    /* SHORTFALL: form section titles use Roboto (third font family) */
     .form-section-title {
       font-family: 'Roboto', sans-serif;
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #999;
+      letter-spacing: 1.2px;
+      color: #aaa;
       margin-bottom: 18px;
     }
 
-    /* No <label> elements — placeholders are the only labels */
-    /* Inconsistent spacing: some fields 18px apart, some 25px */
+    /* SHORTFALL: no <label> elements — placeholders are the only labels */
+    /* SHORTFALL: inputs have no consistent base class */
 
-    /* Text inputs — no consistent base class, each styled individually */
     input[type="text"],
     input[type="date"] {
       display: block;
       width: 100%;
       padding: 10px 14px;
-      border: 1px solid #d0d0d0;
-      /* border-radius: 4px on some inputs */
+      border: 1px solid #ddd;
       border-radius: 4px;
       font-size: 14px;
       font-family: 'Open Sans', sans-serif;
-      color: #444;
+      color: #333;
       background: #fff;
+      transition: border-color 0.15s ease;
     }
 
-    /* Placeholder color: #CCCCCC — fails WCAG AA */
+    input[type="text"]:hover,
+    input[type="date"]:hover {
+      border-color: #bbb;
+    }
+
+    /* SHORTFALL: placeholder color #CCCCCC — fails WCAG AA */
     input::placeholder {
       color: #CCCCCC;
     }
@@ -121,13 +169,12 @@
       color: #CCCCCC;
     }
 
-    /* Select styled differently from text inputs */
+    /* SHORTFALL: select styled differently from text inputs (no border-radius, different bg) */
     select {
       display: block;
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #ccc;
-      /* border-radius: 0 on select — different from text inputs */
       border-radius: 0;
       font-size: 13px;
       font-family: 'Roboto', sans-serif;
@@ -140,131 +187,171 @@
       display: block;
       width: 100%;
       padding: 10px 14px;
-      border: 1px solid #d0d0d0;
+      border: 1px solid #ddd;
       border-radius: 4px;
       font-size: 14px;
       font-family: 'Open Sans', sans-serif;
       color: #444;
       resize: vertical;
-      min-height: 80px;
+      min-height: 88px;
+      transition: border-color 0.15s ease;
     }
 
-    /* Image upload area */
+    textarea:hover {
+      border-color: #bbb;
+    }
+
+    /* Upload zone */
     .upload-zone {
-      border: 2px dashed #ccc;
-      border-radius: 8px;
-      padding: 28px;
+      border: 2px dashed #ddd;
+      border-radius: 10px;
+      padding: 36px 28px;
       text-align: center;
       background: #fafafa;
       cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .upload-zone p {
-      font-size: 14px;
-      color: #aaa;
-      margin-top: 8px;
+    .upload-zone:hover {
+      border-color: #2563EB;
+      background: #f5f8ff;
     }
 
     .upload-zone .upload-icon {
-      font-size: 32px;
+      font-size: 36px;
+      margin-bottom: 10px;
+      display: block;
     }
 
-    /* Form action buttons */
+    .upload-zone .upload-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .upload-zone .upload-hint {
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    /* SHORTFALL: hidden file input — no label association */
+
+    /* Form action area */
     .form-actions {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       margin-top: 28px;
     }
 
-    /* Submit button: styled <button> element (third approach to button styling), #4A90D9 */
+    /* SHORTFALL: submit button = styled <button> element, #4A90D9 (third blue variant) */
+    /* SHORTFALL: border-radius 6px (same px but different bg color creates visual inconsistency) */
     button.submit-btn {
       background: #4A90D9;
       color: #ffffff;
       border: none;
       padding: 13px 32px;
-      /* border-radius: 6px (yet another value) */
       border-radius: 6px;
       font-size: 15px;
       font-weight: 600;
       font-family: 'Roboto', sans-serif;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
     button.submit-btn:hover {
       background: #3a7bc8;
+      transform: translateY(-1px);
     }
 
-    /* Disabled submit — barely distinguishable from background */
+    /* SHORTFALL: disabled state barely distinguishable from background */
     button.submit-btn:disabled {
       background: #c8d8ec;
       color: #e8f0f8;
       cursor: not-allowed;
+      transform: none;
     }
 
     .cancel-link {
       font-size: 14px;
-      color: #999;
+      color: #aaa;
       text-decoration: underline;
+      transition: color 0.15s ease;
     }
 
-    /* Divider between sections */
+    .cancel-link:hover {
+      color: #666;
+    }
+
+    /* Divider */
     .form-divider {
       border: none;
-      border-top: 1px solid #eee;
+      border-top: 1px solid #f0f0f0;
       margin: 28px 0;
     }
 
-    /* Field groups with inconsistent spacing */
+    /* SHORTFALL: inconsistent field group spacing — 18px vs 25px */
     .field-group-a {
-      /* 18px between these fields */
       display: flex;
       flex-direction: column;
       gap: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 0;
     }
 
     .field-group-b {
-      /* 25px between these fields */
       display: flex;
       flex-direction: column;
       gap: 25px;
-      margin-bottom: 25px;
+      margin-bottom: 0;
     }
 
     .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation: fourth implementation, using inline styles for a link -->
+  <!-- SHORTFALL: fourth nav implementation — plain <nav> with no class attribute -->
   <nav>
     <div class="nav-row">
-      <a href="index.html" class="logo-text">KickVault</a>
+      <a href="index.html" class="logo-text">
+        <span class="logo-sq">K</span>
+        KickVault
+      </a>
       <div>
         <a href="index.html">Home</a>
         <a href="collection.html">My Collection</a>
+        <!-- SHORTFALL: active class is .here (not .active, .current, or background pill) -->
         <a href="add.html" class="here">+ Add Shoe</a>
       </div>
     </div>
   </nav>
 
   <div class="form-page">
-    <h1>Add a Shoe</h1>
-    <p class="page-desc">Log a new pair to your collection.</p>
+    <div class="form-page-header">
+      <!-- SHORTFALL: 28px heading, weight 600 -->
+      <h1>Add a Shoe</h1>
+      <p class="page-desc">Log a new pair to your collection.</p>
+    </div>
+
+    <div class="step-indicator">
+      <div class="step-pip active"></div>
+      <div class="step-pip active"></div>
+      <div class="step-pip"></div>
+    </div>
 
     <div class="form-card">
 
       <div class="form-section-title">Shoe Information</div>
 
-      <!-- Field group A: 18px spacing, no <label> elements -->
+      <!-- SHORTFALL: field-group-a = 18px spacing, no <label> elements -->
       <div class="field-group-a">
 
-        <!-- Placeholder as only label — no <label> element -->
+        <!-- SHORTFALL: placeholder as only label — no <label> element -->
         <input type="text" placeholder="Shoe Name">
 
         <div class="two-col">
@@ -273,9 +360,9 @@
         </div>
 
         <div class="two-col">
-          <!-- Date input with inline style overriding border-radius to 0 -->
+          <!-- SHORTFALL: inline style overrides border-radius to 0 on this date input -->
           <input type="date" placeholder="Purchase Date" style="border-radius: 0;">
-          <!-- Size field with inline style for different spacing -->
+          <!-- SHORTFALL: inline style on size input -->
           <input type="text" placeholder="Size (US)" style="border-radius: 4px;">
         </div>
 
@@ -285,13 +372,13 @@
 
       <div class="form-section-title">Details</div>
 
-      <!-- Field group B: 25px spacing (different from group A's 18px) -->
+      <!-- SHORTFALL: field-group-b = 25px spacing (different from group-a's 18px) -->
       <div class="field-group-b">
 
-        <!-- Color field: inline style for slightly different padding -->
+        <!-- SHORTFALL: inline style changes padding on this input -->
         <input type="text" placeholder="Colorway (e.g. White / Black)" style="padding: 10px 12px;">
 
-        <!-- Condition: select styled differently from text inputs -->
+        <!-- SHORTFALL: select has border-radius: 0 and different font/bg from text inputs -->
         <select>
           <option value="" disabled selected>Select Condition</option>
           <option>Mint — Never worn or pristine</option>
@@ -300,9 +387,10 @@
           <option>Beat — Heavy wear or damage</option>
         </select>
 
-        <!-- Notes: 8px gap between this element and adjacent content (inconsistent) -->
+        <!-- SHORTFALL: negative margin-top creates 8px inconsistency -->
         <div style="margin-top: -8px;">
-          <textarea placeholder="Notes (optional care history, purchase details, etc.)"></textarea>
+          <!-- SHORTFALL: placeholder color #CCCCCC fails WCAG AA -->
+          <textarea placeholder="Notes (optional — care history, purchase story, etc.)"></textarea>
         </div>
 
       </div>
@@ -311,19 +399,17 @@
 
       <div class="form-section-title">Photo</div>
 
-      <!-- Upload zone: no input label, no aria-label -->
+      <!-- SHORTFALL: upload zone has no aria-label, file input has no label association -->
       <div class="upload-zone">
-        <div class="upload-icon">📷</div>
-        <p>Click to upload a photo or drag and drop</p>
-        <p style="font-size: 12px; color: #ccc; margin-top: 4px;">PNG, JPG up to 10MB</p>
-        <!-- Hidden file input: no label association -->
+        <span class="upload-icon">📷</span>
+        <p class="upload-label">Click to upload or drag and drop</p>
+        <p class="upload-hint">PNG, JPG up to 10MB</p>
         <input type="file" accept="image/*" style="display: none;">
       </div>
 
       <div class="form-actions">
-        <!-- Submit button: styled button element (third approach) -->
+        <!-- SHORTFALL: submit = styled button element with #4A90D9 (third blue variant) -->
         <button class="submit-btn" type="submit">Save to Collection</button>
-        <!-- Cancel link -->
         <a href="collection.html" class="cancel-link">Cancel</a>
       </div>
 
